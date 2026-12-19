@@ -1,3 +1,4 @@
+
 {% if include.lookup %}
   {% assign post = site.posts
     | where_exp: "post", "post.slug == include.lookup"
@@ -13,37 +14,125 @@
 {% assign image = post.image | relative_url | uri_escape %}
 {% assign search = post.content | strip_html | strip_newlines | regex_strip %}
 
-<div class="post-excerpt-container">
-  <div class="post-excerpt" data-search="{{ search }}">
+{% comment %}
+  Tag colour: navy in light mode, light blue in dark mode.
+  Written once per page (the variable persists between includes).
+{% endcomment %}
+{% unless post_excerpt_style_done %}
+  <style>
+    .post-excerpt-tag { color: #17365D; }
+    [data-dark="true"] .post-excerpt-tag { color: #7dd3fc; }
+  </style>
+  {% assign post_excerpt_style_done = true %}
+{% endunless %}
+
+<div class="post-excerpt-container" style="
+  max-width: 850px;
+  margin: 0 auto;
+">
+
+  <!-- "post-excerpt" class lets the News search box and tag filter find this item -->
+  <div class="post-excerpt" data-search="{{ search }}" style="
+    display: flex;
+    margin: 0;
+    padding: 22px 10px;
+    border-bottom: 1px solid var(--light-gray);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  ">
+
+  <div style="
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+  ">
 
     {% if post.image %}
-      <a href="{{ url }}" class="post-excerpt-image" aria-label="{{ title | regex_strip }}">
+      <a href="{{ url }}" style="flex: 0 0 100px;">
         <img
           src="{{ image }}"
           alt="{{ title | regex_strip }}"
           loading="lazy"
+          style="
+            width: 100px;
+            height: 78px;
+            object-fit: cover;
+            border-radius: 5px;
+            display: block;
+          "
           {% include fallback.html %}
         >
       </a>
     {% endif %}
 
-    <div class="post-excerpt-text">
+    <div style="flex: 1; min-width: 0; text-align: left;">
+
       <!-- Title, date and Read more on the same line -->
-      <div class="post-excerpt-header">
-        <a href="{{ url }}" class="post-excerpt-title">{{ title }}</a>
-        <span class="post-excerpt-date">{{ post.date | date: "%B %d, %Y" }}</span>
-        <a href="{{ url }}" class="post-excerpt-more">Read more →</a>
+      <div style="
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 10px;
+      ">
+
+        <a href="{{ url }}" style="
+          font-weight: 700;
+          color: var(--text);
+          text-decoration: none;
+        ">
+          {{ title }}
+        </a>
+
+        <span style="
+          font-size: 0.82em;
+          color: var(--gray);
+          white-space: nowrap;
+        ">
+          {{ post.date | date: "%B %d, %Y" }}
+        </span>
+
+        <a href="{{ url }}" style="
+          font-size: 0.85em;
+          color: var(--dark-gray);
+          text-decoration: none;
+          margin-left: auto;
+          white-space: nowrap;
+        ">
+          Read more →
+        </a>
+
       </div>
 
       <!-- Tags on the second line -->
       {% if post.tags.size > 0 %}
-        <div class="post-excerpt-tags">
+        <div class="post-excerpt-tag" style="
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          font-size: 0.8em;
+          font-weight: 500;
+        ">
           {% for tag in post.tags %}
-            <span class="tag">{{ tag }}</span>
+            <span>#<span class="tag" style="
+              padding: 0;
+              margin: 0;
+              border-radius: 0;
+              background: none;
+              color: inherit;
+              font-size: inherit;
+              overflow: visible;
+            ">{{ tag }}</span></span>
           {% endfor %}
         </div>
       {% endif %}
-    </div>
 
+    </div>
+  </div>
   </div>
 </div>
