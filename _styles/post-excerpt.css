@@ -1,88 +1,68 @@
 .post-excerpt-container {
-  max-width: 850px;
-  margin: 0 auto;
+  container-type: inline-size;
 }
 
 .post-excerpt {
   display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 22px 50px;
-  border-bottom: 1px solid var(--light-gray);
+  margin: 20px 0;
+  border-radius: var(--rounded);
+  background: var(--background);
+  overflow: hidden;
+  box-shadow: var(--shadow);
 }
 
 .post-excerpt-image {
-  flex: 0 0 100px;
+  position: relative;
+  width: 200px;
+  height: 150px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
 
 .post-excerpt-image img {
-  display: block;
-  width: 100px;
-  height: 78px;
+  position: static;
+  width: 180px;
+  height: 120px;
   object-fit: cover;
-  border-radius: 5px;
+  display: block;
 }
 
 .post-excerpt-text {
-  flex: 1;
-  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px 30px;
   text-align: left;
 }
 
-.post-excerpt-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 10px;
+.post-excerpt-text > * {
+  margin: 0 !important;
 }
 
-.post-excerpt-title {
-  font-weight: 700;
-  color: var(--text);
-  text-decoration: none;
+.post-excerpt-text > a:first-child {
+  width: 100%;
+  font-weight: var(--semi-bold);
 }
 
-.post-excerpt-date {
-  font-size: 0.82em;
-  color: var(--gray);
-  white-space: nowrap;
+.post-excerpt-text > div {
+  justify-content: flex-start;
 }
 
-.post-excerpt-more {
-  margin-left: auto;
-  font-size: 0.85em;
-  color: var(--dark-gray);
-  text-decoration: none;
-  white-space: nowrap;
+.post-excerpt-text > p {
+  width: 100%;
 }
 
-.post-excerpt-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.post-excerpt-tags .tag {
-  padding: 0;
-  background: none;
-  border-radius: 0;
-  font-size: 0.8em;
-  font-weight: 500;
-  color: #17365d;
-}
-
-.post-excerpt-tags .tag::before {
-  content: "#";
-}
-
-[data-dark=true] .post-excerpt-tags .tag {
-  color: #7dd3fc;
-}
-
-.post-excerpt-tags .tag[data-active] {
-  background: none;
-  text-decoration: underline;
+@container (max-width: 800px) {
+  .post-excerpt {
+    flex-direction: column;
+  }
+  .post-excerpt-image {
+    width: unset;
+    height: 200px;
+  }
 }
 
 /*# sourceMappingURL=post-excerpt.css.map */
