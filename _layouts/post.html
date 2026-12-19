@@ -2,7 +2,11 @@
 layout: default
 ---
 
-{% include section.html background=page.image %}
+{% comment %}
+  Header background uses `banner:` from the post front matter (a large image).
+  `image:` stays the small thumbnail shown in the News list.
+{% endcomment %}
+{% include section.html background=page.banner %}
 
 <h1 class="center">{{ page.title }}</h1>
 

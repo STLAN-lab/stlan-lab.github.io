@@ -4,6 +4,7 @@ author: Zayna Chaker
 tags:
   - NewMember
 image: images/MM_FR_joinning.jpeg
+banner: images/MM_FR_joinning.jpeg
 ---
 
 We're happy to announce that Marilyne Malbouyres, who previously worked in the Ruggiero team, is joining our team as a CNRS Research Engineer! Congratulations to her!
